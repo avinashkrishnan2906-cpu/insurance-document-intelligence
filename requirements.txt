@@ -1,0 +1,5 @@
+docling==2.159.1
+docling-core==2.110.0
+numpy==2.5.5
+sentence-transformers==6.3.0
+transformers==5.27.1

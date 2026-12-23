@@ -1,0 +1,64 @@
+{
+  "fixture": "sample_insurance_notice.pdf",
+  "classification": "synthetic training-only data",
+  "expected_page_count": 2,
+  "extraction": {
+    "carrier": "Northstar Training Insurance Company",
+    "notice_id": "TRAIN-NOC-2026-0007",
+    "insured_name": "Demo Workshop LLC",
+    "policy_number": "001-728194-A",
+    "notice_type": "Cancellation",
+    "line_of_business": "Commercial Lines",
+    "reason": "Non-payment of premium",
+    "notice_date": "2026-12-18",
+    "cancellation_effective_date": "2027-01-15",
+    "outstanding_premium": 245.50,
+    "currency": "USD",
+    "payment_deadline_date": "2027-01-14",
+    "contact_email": null
+  },
+  "retrieval_checks": [
+    {
+      "query": "When does coverage terminate?",
+      "expected_evidence_page": 1,
+      "expected_answer": "January 15, 2027",
+      "must_contain": ["January 15, 2027"]
+    },
+    {
+      "query": "What amount must the customer pay before cancellation?",
+      "expected_evidence_page": 1,
+      "expected_answer": "USD 245.50",
+      "must_contain": ["245.50"]
+    },
+    {
+      "query": "What should happen when the document cannot be obtained after two attempts?",
+      "expected_evidence_page": 2,
+      "expected_answer": "Record the activity without an attachment and include it in the exception report.",
+      "must_contain": ["second attempt", "without an attachment", "exception report"]
+    },
+    {
+      "query": "Can the bot proceed if the insured name matches but the policy number does not?",
+      "expected_evidence_page": 2,
+      "expected_answer": "No. Flag the mismatch for review.",
+      "must_contain": ["exact policy number", "review"]
+    },
+    {
+      "query": "What is the insured's contact email?",
+      "expected_evidence_page": 1,
+      "expected_answer": "Not provided",
+      "must_contain": ["Not provided"]
+    }
+  ],
+  "unanswerable_query": {
+    "query": "What is the insured's vehicle identification number?",
+    "expected_behavior": "The evidence is insufficient. Do not invent a VIN.",
+    "expected_answer": null
+  },
+  "notes": [
+    "All names, policies and notices in this fixture are fictional.",
+    "Normalize dates for structured extraction but preserve the original values and leading zero in the policy identifier.",
+    "Use this file as an evaluation answer key only; never embed or retrieve it.",
+    "Do not assume an exact chunk count, embedding values or similarity threshold until measured with the selected versions.",
+    "Expected evidence page is an intended retrieval target, not a claimed test result."
+  ]
+}
